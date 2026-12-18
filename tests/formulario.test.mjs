@@ -135,4 +135,36 @@ export const pruebas = {
     assert.match(await page.locator('#toast').innerText(), /hechos concretos/);
     await ctx.close();
   },
+
+  async 'folio C5 se mantiene todo el turno (opcional)'({ url, browser }) {
+    const { ctx, page } = await nuevaPagina(browser, url);
+    assert.equal(await page.locator('#folio_mantener').isChecked(), true, 'activado de inicio');
+    await llenarCompleto(page);
+    await escribir(page, 'folio', 'C5-2026-1234');
+    // Al agregar al lote y seguir con otro, el folio se queda
+    await page.locator('#btn-agregar-lote').click();
+    assert.equal(await page.locator('#nombre').inputValue(), '');
+    assert.equal(await page.locator('#folio').inputValue(), 'C5-2026-1234');
+    // En una pestaña nueva en blanco también
+    await page.evaluate(() => { localStorage.setItem('fc_tab_inherit', '0'); });
+    await page.locator('#tab-add-btn').click();
+    assert.equal(await page.locator('#folio').inputValue(), 'C5-2026-1234');
+    // Y después de recargar la app
+    await page.reload();
+    await page.waitForFunction(() => typeof tabsReady !== 'undefined' && tabsReady);
+    await page.evaluate(() => addTab({ blank: true }));
+    assert.equal(await page.locator('#folio').inputValue(), 'C5-2026-1234');
+    // Terminar turno lo borra
+    await page.getByRole('button', { name: '🔒 Terminar turno' }).click();
+    assert.equal(await page.locator('#folio').inputValue(), '');
+    // Desmarcado: se limpia con cada empadronamiento
+    await page.locator('#folio_mantener').uncheck();
+    await escribir(page, 'folio', 'C5-999');
+    await page.evaluate(() => addTab({ blank: true }));
+    assert.equal(await page.locator('#folio').inputValue(), '');
+    await page.reload();
+    await page.waitForFunction(() => typeof tabsReady !== 'undefined' && tabsReady);
+    assert.equal(await page.locator('#folio_mantener').isChecked(), false, 'la opción se recuerda');
+    await ctx.close();
+  },
 };

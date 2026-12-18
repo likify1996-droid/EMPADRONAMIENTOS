@@ -14,6 +14,7 @@ App web (PWA) para capturar empadronamientos en campo y generar el reporte listo
   - Sin señal, la foto se guarda y se lee después con **▶ Leer ahora**.
 - **Ubicación:** GPS, mapa con pin y búsqueda de direcciones. Usa OpenStreetMap (Nominatim) o, opcionalmente, Google Places con una llave propia.
 - **Catálogo de vehículos:** al elegir o escanear la submarca se llena solo el tipo de vehículo, y también la marca si falta.
+- **Folio C5 del turno:** con "📌 Mantener todo el turno" (activado de inicio) el folio se conserva al agregar al lote, en otro empadronamiento y en pestañas nuevas; se borra con Terminar turno.
 - **🔒 Terminar turno:** borra del teléfono todo lo capturado y conserva solo los datos del policía.
 - **Marco guía en la cámara:** a la IA se envía solo lo que está dentro del marco de la credencial. Con 🔲 se apaga para documentos grandes.
 - **Lectura con fotos difíciles:**
