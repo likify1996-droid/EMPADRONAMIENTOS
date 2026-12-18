@@ -212,6 +212,7 @@ function terminarTurno(){
   loteEmpadronamientos=[];saveLote();actualizarBarraLote();
   guardarColaOcr([]);actualizarAvisoOcr();
   undoBackup=null;
+  borrarFolioTurno();
   try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
   reiniciarPestanas();
   document.getElementById('output-text').value='';

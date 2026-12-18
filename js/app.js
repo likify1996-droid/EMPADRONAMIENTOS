@@ -5,6 +5,7 @@
 window.onload=()=>{
   renderMotivos();
   prepararDictado();
+  document.getElementById('folio_mantener').checked=mantenerFolio();
   actualizarModoOcrUI();
   document.getElementById('app-version').textContent='Versión '+APP_VERSION;
   renderTiposVehiculo();

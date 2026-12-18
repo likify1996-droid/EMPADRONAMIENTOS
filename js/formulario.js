@@ -397,6 +397,38 @@ function borrarDatosPolicía(){
   POLICIA_KEYS.forEach(k=>{const el=document.getElementById(k);if(el)el.value='';});
 }
 
+// ── FOLIO C5 DEL TURNO ──────────────────────────────────
+// El folio del C5 suele ser el mismo todo el turno. Con "Mantener todo el
+// turno" (activado de inicio) se conserva al agregar al lote, al empezar
+// otro empadronamiento y en pestañas nuevas. Se borra con "Terminar turno"
+// o a las 12 horas sin cambios; desmarcado, se limpia como los demás campos.
+const FOLIO_KEY='fc_folio_turno',FOLIO_MANTENER_KEY='fc_folio_mantener';
+function mantenerFolio(){try{return localStorage.getItem(FOLIO_MANTENER_KEY)!=='0';}catch(e){return true;}}
+function guardarFolioTurno(){
+  if(!mantenerFolio())return;
+  const val=document.getElementById('folio').value.trim();
+  try{
+    if(val)localStorage.setItem(FOLIO_KEY,JSON.stringify({folio:val,ts:Date.now()}));
+    else localStorage.removeItem(FOLIO_KEY);
+  }catch(e){}
+}
+function cargarFolioTurno(){
+  if(!mantenerFolio())return;
+  try{
+    const d=JSON.parse(localStorage.getItem(FOLIO_KEY)||'null');
+    if(!d)return;
+    if(Date.now()-d.ts>DRAFT_MAX_AGE_MS){localStorage.removeItem(FOLIO_KEY);return;}
+    const el=document.getElementById('folio');
+    if(!el.value.trim())el.value=d.folio;
+  }catch(e){}
+}
+function borrarFolioTurno(){try{localStorage.removeItem(FOLIO_KEY);}catch(e){}}
+function cambiarMantenerFolio(cb){
+  try{localStorage.setItem(FOLIO_MANTENER_KEY,cb.checked?'1':'0');}catch(e){}
+  if(cb.checked){guardarFolioTurno();showToast('📌 El folio C5 se conservará todo el turno',2600);}
+  else{borrarFolioTurno();showToast('El folio C5 se limpiará en cada empadronamiento',2600);}
+}
+
 // ── EXPORTAR / IMPORTAR DATOS DEL POLICÍA ──────────────
 function exportarDatosPolicia(){
   const data=JSON.parse(localStorage.getItem('fc_policia')||'{}');
@@ -450,6 +482,7 @@ function initDT(){
   document.getElementById('hora').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
   document.getElementById('addr_estado').value='N.L.';
   loadPolicia();
+  cargarFolioTurno();
   syncMotivoUI();
 }
 function updateClock(){

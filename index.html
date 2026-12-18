@@ -216,7 +216,8 @@
       <div class="field"><label>Hora (24h)</label><input type="text" id="hora" placeholder="14:30" maxlength="5" inputmode="numeric" data-input="fmtHoraInput" data-args='["$el"]'></div>
     </div>
     <div class="field-row">
-      <div class="field"><label>Folio C5</label><input type="text" id="folio"></div>
+      <div class="field"><label>Folio C5</label><input type="text" id="folio" data-input="guardarFolioTurno">
+        <label class="check-mini"><input type="checkbox" id="folio_mantener" data-change="cambiarMantenerFolio" data-args='["$el"]'> 📌 Mantener todo el turno</label></div>
       <div class="field"><label>CRP</label><input type="text" id="crp" placeholder="FC368A2" data-input="savePolicia"></div>
     </div>
     <div class="field-row">

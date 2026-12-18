@@ -1,4 +1,4 @@
-const CACHE = 'fc-empadronamiento-v24';
+const CACHE = 'fc-empadronamiento-v25';
 const ASSETS = [
   './index.html',
   './css/styles.css',
